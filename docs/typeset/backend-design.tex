@@ -582,17 +582,19 @@ they were code is worse than none.
 \sffamily\small
 \begin{tabular}{@{}p{4.6cm}p{4.0cm}p{5.4cm}@{}}
 \toprule
-\textbf{Piece} & \textbf{State, 2026-09-18} & \textbf{Blocked on} \\
+\textbf{Piece} & \textbf{State, 2026-11-29} & \textbf{Blocked on} \\
 \midrule
-Catalogue, end to end & \textbf{built and running} & two catalogues, 12{,}154 courses loaded \\
+Catalogue, end to end & \textbf{built and running} & two catalogues, both editions per field \\
 The three tiers and their grants & \textbf{built, and tested by mutation} & 32 isolation assertions \\
-Review submission & \textbf{built}, both paths & 14 reviews, all written while testing \\
+Review submission & \textbf{built}, both paths & one review from outside the project \\
 Authentication & \textbf{built}; Google works & Microsoft written, \textbf{not registered} \\
 Reading reviews & \textbf{built} & \\
 Moderation, the queue & \textbf{built}, notice and console & FR-E9 still \texttt{[OPEN]}, needs a lawyer \\
+Moderator scope and access requests & \textbf{built} & FR-E20, FR-E21; asking grants nothing \\
+Feedback, taken and exported & \textbf{built} & FR-I1 to FR-I4; anonymised export is the default \\
 Serving the application & \textbf{built}, one process & no host, no domain, no TLS \\
+Mail delivery & \textbf{built} since 2026-09-19 & the RELAY is unset: five \texttt{STUDENS\_SMTP\_*} variables \\
 Automatic screening (FR-E4) & not built & every submission publishes directly \\
-Mail delivery & not built & queued and printed; five \texttt{STUDENS\_SMTP\_*} variables \\
 Import of historical reviews & \textbf{will not be built} & OPEN-42 resolved: not asked, not imported \\
 Any AI capability & not built, and not assumed & OPEN-17, OPEN-23 \\
 \bottomrule

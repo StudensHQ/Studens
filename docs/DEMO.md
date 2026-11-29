@@ -4,9 +4,29 @@ A script for a live demonstration, written for the person driving it. It
 assumes nothing is deployed yet, so everything runs on a laptop and the room
 looks at a screen.
 
-Written 2026-09-18 for the first ULB session. If the numbers below disagree
-with what is on screen, the screen is right and this file is stale: every
-figure here is also visible in the product, which reads them from the database.
+Written 2026-09-18 for the first ULB session. If anything below disagrees with
+what is on screen, the screen is right.
+
+**Four things arrived after this script was written, and it does not walk you
+through any of them.** Checked 2026-11-29. None breaks the script; each is
+something the room may notice before you mention it, which is the worst order:
+
+- **A feedback control sits in the corner of every page.** Anybody can write,
+  signed in or not. It is the single best thing to point at in a room full of
+  people whose opinion you want, and it is not in the fifteen minutes below.
+- **A course is stored in both editions the universities publish**, and the
+  language is chosen field by field, with the ones that are not the reader's
+  marked. A reader can switch one record between French and English.
+- **The addresses are translated**, so the same page is `/fr/confidentialite`
+  and `/nl/privacy`. If you switch language mid-demonstration the URL changes
+  more than the prefix, and that is deliberate.
+- **The app home is a catalogue of modules**, with a tile that opens the list
+  of what exists and what is announced. There is no button to add one, on
+  purpose, and the screen says why.
+
+The moderator's console also grew: a moderator now reads the feedback, the
+member list and the suspension register without acting on any of them, and can
+ask an administrator for a screen that is not theirs.
 
 ---
 
@@ -178,7 +198,7 @@ The two seeded demo courses, which should stay seeded:
 ### 1.5 Everything else worth having on hand
 
 ```bash
-npm run gates            # typecheck, lint, 746 tests, schema, doc links
+npm run gates            # typecheck, lint, the suite, schema, doc links
 npm run gates:db         # the above against a real database, plus isolation
 npm run build            # the production artefact: API, worker, application
 npm start                # run that artefact, serving the app from the API
@@ -217,10 +237,10 @@ and the room will find out anyway.
 
 | | |
 |---|---|
-| **Real** | The catalogue. 12,154 courses and 1,055 programmes across UCLouvain and ULB, scraped from each university's own site, with a link to the official page on every course |
-| **Real** | Everything the software does: submission, anonymity, moderation, the account, deletion, export |
-| **Not real** | The reviews. 99 of them, all written by us while testing. No student has used this yet |
-| **Not built** | Anything deployed. This runs on a laptop. There is no URL to give anybody today |
+| **Real** | The catalogue, across UCLouvain and ULB, scraped from each university's own site, with a link to the official page on every course. The figures are on screen and come from the database; this file does not repeat them, because a number typed here is wrong the next time anybody crawls |
+| **Real** | Everything the software does: submission, anonymity, moderation, the account, deletion, export, and taking feedback from anybody signed in or not |
+| **Mostly not real** | The reviews. Nearly all were written by us while testing, with dates a script spread across the year. **One came from outside the project**, and a separate piece of feedback says the product helped somebody build their PAE |
+| **Not built** | Anything deployed. This runs on a laptop, so there is a URL only while a tunnel is open, and sign-in completes on whichever address is configured |
 | **Not built** | Sign-in with a university account. Google works; Microsoft is written and not registered, which is the next thing |
 
 Nothing on screen claims otherwise: the mock on the home page is labelled as an
@@ -239,10 +259,11 @@ Roughly fifteen minutes. Every path below is a real URL.
 The problem statement is the first thing on the page, in a student's words:
 the same questions every year, answered on Discord, gone in three weeks.
 
-On `/modules`, point at the chips: `UCLOUVAIN · ULB · 12 093 cours ·
-976 programmes · année académique 2026-2027`. **Those are fetched, not typed.**
-Worth saying out loud, because the page used to state 546 courses from when the
-crawl covered one faculty, and nobody noticed for weeks.
+On `/modules`, point at the chips naming the two universities, the course and
+programme counts and the academic year. **Those are fetched, not typed.** Worth
+saying out loud, because the page once stated a figure left over from when the
+crawl covered one faculty, and nobody noticed for weeks. Read the numbers off
+the screen rather than from this file, for exactly the same reason.
 
 ### 3.2 Finding a course, 3 minutes
 
@@ -335,8 +356,10 @@ table**. Not "does not", cannot. The database refuses it.
 npm run gates
 ```
 
-746 tests, including a schema test that fails if any column in the anonymous
-review table could ever hold a member identifier.
+The whole suite, including a schema test that fails if any column in the
+anonymous review table could ever hold a member identifier. `npm run state`
+says how many; this file does not, because it would be wrong by the next
+merge.
 
 Then, if anybody asks whether the anonymity is real:
 
