@@ -94,7 +94,7 @@ Two of those behave differently from how they read, and both have cost time:
 
 
 ```bash
-git clone git@github.com:Lord-Melflam/Studens.git ~/projects/studens
+git clone git@github.com:StudensHQ/Studens.git ~/projects/studens
 cd ~/projects/studens
 npm install
 

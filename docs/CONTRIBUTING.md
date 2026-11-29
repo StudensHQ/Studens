@@ -103,7 +103,7 @@ optional.
 
 **Branch protection on `main` requires both CI jobs.** Enabled 2026-09-11. It is
 a repository setting rather than a file, so it is not version controlled and has
-to be checked by hand: `gh api repos/Lord-Melflam/Studens/branches/main/protection`.
+to be checked by hand: `gh api repos/StudensHQ/Studens/branches/main/protection`.
 
 ## How we work
 
@@ -380,6 +380,7 @@ docs/
   LESSONS.md       what has gone wrong, and what each failure changed
   CONTRIBUTING.md  this file
   COMMANDS.md      what to type
+  DEMO.md          the script for showing it to a room
   design/          one markdown note per decision, nothing else
   typeset/         the LaTeX documents and their (ignored) build output
 brand/             the mark, and the files derived from it for outside the app

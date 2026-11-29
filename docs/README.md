@@ -50,11 +50,23 @@ requirement first, come here when you want to know what was rejected and why.
 | [`information-architecture.md`](design/information-architecture.md) | The three zones, and routing by path rather than by hash |
 | [`internationalisation.md`](design/internationalisation.md) | Three languages, the language in the URL, and how a missing string is caught |
 
-## [`typeset/`](typeset) — the two design documents
+## [`typeset/`](typeset) — the long-form documents
 
-`backend-design.tex` and `frontend-design.tex`, with a shared preamble. These
-are the long-form pieces that are read rather than searched, and they are
-typeset because that is what suits them.
+Four of them now, with a shared preamble, and this section said "the two"
+long after the third and fourth arrived. They are the pieces that are read
+rather than searched, and they are typeset because that is what suits them.
+
+| File | What it answers |
+|---|---|
+| [`backend-design.tex`](typeset/backend-design.tex) | How anonymity actually works: the tables, the grants, the kernel, the failure modes |
+| [`frontend-design.tex`](typeset/frontend-design.tex) | The screens, the scenarios and the use cases they came from |
+| [`stack-overview.tex`](typeset/stack-overview.tex) | What the stack is, end to end, and why each piece was chosen. This is the one `HANDOFF.md` sends you to after itself |
+| [`handoff.tex`](typeset/handoff.tex) | The typeset twin of `HANDOFF.md`, for reading away from a terminal |
+
+**Each carries the date it was counted on.** They are snapshots rather than
+living specifications: `requirements.md` is where a requirement lives, and
+`TIMELINE.md` is where the state lives. A figure in here describes the day it
+was measured, and that is why it is allowed to be a figure at all.
 
 Built with `xelatex`. **The PDFs are not committed**, nor are the build
 artifacts or the institution logos `frontend-design` pulls in: a logo is a

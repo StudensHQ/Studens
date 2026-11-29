@@ -58,8 +58,19 @@ function retryAfterMs(res: Response): number | null {
   return Number.isNaN(when) ? null : Math.max(0, when - Date.now());
 }
 
+/**
+ * What the universities see when this crawler visits them.
+ *
+ * THE URL IS THE WHOLE POINT OF THE STRING. A polite crawler names itself and
+ * gives an administrator somewhere to look, so an address that stops resolving
+ * turns the one courtesy owed here into a dead end. The repository moved to an
+ * organisation and this line kept pointing at the personal address: it still
+ * worked, through a redirect that holds only until somebody creates a
+ * repository at the old name, and nothing would have reported the day it
+ * stopped.
+ */
 export const USER_AGENT =
-  "StudensCatalogueBot/0.1 (+https://github.com/Lord-Melflam/Studens)";
+  "StudensCatalogueBot/0.1 (+https://github.com/StudensHQ/Studens)";
 
 export interface FetcherOptions {
   /** Milliseconds between the end of one request and the start of the next. */
